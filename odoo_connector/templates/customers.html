@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Odoo Customers</title>
+</head>
+<body>
+    <h1>Customers List</h1>
+    <ul id="customer-list"></ul>
+
+    <script>
+        fetch('/api/customers/')
+            .then(res => res.json())
+            .then(data => {
+                const ul = document.getElementById('customer-list');
+                data.forEach(c => {
+                    const li = document.createElement('li');
+                    li.textContent = `${c.name} - ${c.email}`;
+                    ul.appendChild(li);
+                });
+            });
+    </script>
+</body>
+</html>
